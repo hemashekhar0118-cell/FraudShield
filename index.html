@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FraudShield | Banking Security</title>
+<style>
+:root {
+  --cream:#FDF6EE;
+  --light:#F6ECDF;
+  --green:#174B37;
+  --dark:#133023;
+  --brown:#6F4E37;
+  --gold:#BB9B78;
+  --muted:#8F9B92;
+  --white:#FFFFFF;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body {
+  font-family:Arial,sans-serif;
+  background:var(--cream);
+  color:var(--dark);
+}
+header {
+  background:var(--dark);
+  color:white;
+  padding:18px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo { font-size:25px; font-weight:bold; }
+.logo span { color:var(--gold); }
+header small { color:#E8DDCF; }
+.container {
+  display:grid;
+  grid-template-columns:230px 1fr;
+  min-height:calc(100vh - 70px);
+}
+aside {
+  background:var(--light);
+  padding:25px 15px;
+  border-right:1px solid #e4d8c8;
+}
+aside h4 {
+  color:var(--brown);
+  margin:10px 12px 18px;
+}
+nav button {
+  display:block;
+  width:100%;
+  text-align:left;
+  padding:13px;
+  margin:5px 0;
+  border:0;
+  border-radius:8px;
+  background:transparent;
+  color:var(--dark);
+  font-size:14px;
+  cursor:pointer;
+}
+nav button:hover,nav button.active {
+  background:var(--green);
+  color:white;
+}
+main { padding:30px; min-width:0; }
+.page { display:none; }
+.page.active { display:block; }
+h1 { font-size:28px; margin-bottom:10px; }
+.subtitle { color:#718078; margin-bottom:25px; line-height:1.6; }
+.cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:18px;
+  margin:25px 0;
+}
+.card {
+  background:var(--white);
+  border:1px solid #eadfd2;
+  padding:22px;
+  border-radius:13px;
+  box-shadow:0 3px 12px #174b370c;
+}
+.card h3 { color:var(--brown); font-size:14px; }
+.number { font-size:29px; font-weight:bold; margin-top:13px; }
+.panel {
+  background:white;
+  border:1px solid #eadfd2;
+  padding:25px;
+  border-radius:13px;
+  margin:20px 0;
+}
+.panel h2 { font-size:19px; margin-bottom:12px; }
+label { display:block; margin:15px 0 7px; font-weight:bold; }
+input,textarea,select {
+  width:100%;
+  padding:13px;
+  border:1px solid #d9cbbb;
+  border-radius:8px;
+  font-size:14px;
+  background:#fffdfa;
+}
+textarea { min-height:120px; resize:vertical; }
+.btn {
+  background:var(--green);
+  color:white;
+  padding:12px 20px;
+  border:0;
+  border-radius:8px;
+  cursor:pointer;
+  margin-top:15px;
+  font-size:14px;
+}
+.btn:hover { background:var(--dark); }
+.result {
+  display:none;
+  padding:15px;
+  background:var(--light);
+  border-left:4px solid var(--green);
+  border-radius:7px;
+  margin-top:18px;
+  line-height:1.6;
+}
+.result.warning { border-left-color:#b36b36; }
+.result.safe { border-left-color:var(--green); }
+table { width:100%; border-collapse:collapse; }
+td,th {
+  text-align:left;
+  padding:13px 8px;
+  border-bottom:1px solid #eee3d7;
+}
+th { color:var(--brown); }
+.feature {
+  padding:14px;
+  background:var(--light);
+  border-radius:8px;
+  margin:10px 0;
+}
+footer {
+  text-align:center;
+  padding:20px;
+  color:#718078;
+  font-size:13px;
+}
+@media(max-width:700px) {
+  .container { grid-template-columns:1fr; }
+  aside { border-right:0; padding:12px; }
+  nav { display:grid; grid-template-columns:repeat(2,1fr); }
+  nav button { font-size:12px; }
+  main { padding:18px; }
+  h1 { font-size:23px; }
+  header { padding:15px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🛡 Fraud<span>Shield</span></div>
+  <small>Smart Banking Protection Platform</small>
+</header>
+
+<div class="container">
+<aside>
+  <h4>MAIN MENU</h4>
+  <nav>
+    <button class="active" onclick="showPage('dashboard',this)">🏠 Dashboard</button>
+    <button onclick="showPage('message',this)">💬 Message Scanner</button>
+    <button onclick="showPage('url',this)">🌐 URL Scanner</button>
+    <button onclick="showPage('upi',this)">💳 UPI Safety</button>
+    <button onclick="showPage('voice',this)">🎙 Voice Analyzer</button>
+    <button onclick="showPage('risk',this)">📊 Risk Score</button>
+    <button onclick="showPage('history',this)">📁 Scam History</button>
+    <button onclick="showPage('evidence',this)">📝 Evidence</button>
+    <button onclick="showPage('learn',this)">📚 Safety Learning</button>
+    <button onclick="showPage('settings',this)">⚙ Settings</button>
+  </nav>
+</aside>
+
+<main>
+
+<section id="dashboard" class="page active">
+<h1>Welcome to FraudShield 👋</h1>
+<p class="subtitle">Your digital banking safety centre. Detect suspicious activities and learn how to protect yourself.</p>
+<div class="cards">
+ <div class="card"><h3>Protection Status</h3><div class="number">Active</div></div>
+ <div class="card"><h3>Scans Performed</h3><div class="number" id="scanCount">0</div></div>
+ <div class="card"><h3>Threats Flagged</h3><div class="number" id="threatCount">0</div></div>
+ <div class="card"><h3>Security Score</h3><div class="number">98/100</div></div>
+</div>
+<div class="panel">
+<h2>Security Overview</h2>
+<p>Use the tools in the menu to check suspicious messages, links and UPI payment requests.</p>
+<div class="feature">🛡 Message Scam Detection – Check suspicious messages.</div>
+<div class="feature">🔗 Website Scanner – Review suspicious URLs.</div>
+<div class="feature">💳 UPI Safety Checker – Review payment requests.</div>
+<div class="feature">📊 Risk Assessment – Understand possible fraud risks.</div>
+</div>
+</section>
+
+<section id="message" class="page">
+<h1>AI Message Scam Detector</h1>
+<p class="subtitle">Review suspicious SMS, emails or banking messages.</p>
+<div class="panel">
+<h2>Paste your message</h2>
+<textarea id="messageInput" placeholder="Paste a suspicious message here..."></textarea>
+<button class="btn" onclick="analyze('messageInput','messageResult')">Analyze Message</button>
+<div class="result" id="messageResult"></div>
+</div>
+</section>
+
+<section id="url" class="page">
+<h1>Smart URL Scanner</h1>
+<p class="subtitle">Check a suspicious website address before visiting it.</p>
+<div class="panel">
+<label>Website URL</label>
+<input id="urlInput" placeholder="https://example.com">
+<button class="btn" onclick="scanURL()">Check URL</button>
+<div class="result" id="urlResult"></div>
+</div>
+</section>
+
+<section id="upi" class="page">
+<h1>UPI Safety Checker</h1>
+<p class="subtitle">Review suspicious payment requests before taking action.</p>
+<div class="panel">
+<label>Payment request or message</label>
+<textarea id="upiInput" placeholder="Describe or paste the UPI payment request..."></textarea>
+<button class="btn" onclick="analyze('upiInput','upiResult')">Check UPI Request</button>
+<div class="result" id="upiResult"></div>
+</div>
+</section>
+
+<section id="voice" class="page">
+<h1>Voice Scam Analyzer</h1>
+<p class="subtitle">Learn to recognize common voice-call scam warning signs.</p>
+<div class="panel">
+<h2>Common warning signs</h2>
+<div class="feature">Requests for your OTP or UPI PIN.</div>
+<div class="feature">Threats about immediate account blocking.</div>
+<div class="feature">Pressure to transfer money urgently.</div>
+<div class="feature">Requests to install unknown applications.</div>
+<p style="margin-top:15px">This prototype provides educational checks only. It does not record or analyze audio.</p>
+</div>
+</section>
+
+<section id="risk" class="page">
+<h1>Fraud Risk Assessment</h1>
+<p class="subtitle">Review possible warning signs in a suspicious interaction.</p>
+<div class="panel">
+<label>What happened?</label>
+<select id="riskInput">
+<option value="1">Normal banking communication</option>
+<option value="2">Unexpected link received</option>
+<option value="3">Asked for OTP or UPI PIN</option>
+<option value="3">Urgent payment or money transfer request</option>
+<option value="3">Asked to install an unknown app</option>
+</select>
+<button class="btn" onclick="riskCheck()">Assess Risk</button>
+<div class="result" id="riskResult"></div>
+</div>
+</section>
+
+<section id="history" class="page">
+<h1>Scam History</h1>
+<p class="subtitle">Your current browser-session scan history.</p>
+<div class="panel">
+<table>
+<thead><tr><th>Type</th><th>Result</th></tr></thead>
+<tbody id="historyList"><tr><td colspan="2">No scans performed yet.</td></tr></tbody>
+</table>
+</div>
+</section>
+
+<section id="evidence" class="page">
+<h1>Digital Evidence Collector</h1>
+<p class="subtitle">Organize notes about a suspected scam. Do not enter passwords, OTPs or sensitive banking details.</p>
+<div class="panel">
+<label>Incident description</label>
+<textarea id="evidenceInput" placeholder="Describe what happened..."></textarea>
+<button class="btn" onclick="saveEvidence()">Save Notes</button>
+<div class="result" id="evidenceResult"></div>
+</div>
+</section>
+
+<section id="learn" class="page">
+<h1>Banking Safety Education</h1>
+<p class="subtitle">Learn simple habits to protect your money.</p>
+<div class="panel">
+<div class="feature"><b>OTP Safety</b><p>Never share your OTP with anyone.</p></div>
+<div class="feature"><b>UPI Safety</b><p>You do not need to enter your UPI PIN to receive money.</p></div>
+<div class="feature"><b>Link Safety</b><p>Avoid clicking unknown banking links.</p></div>
+<div class="feature"><b>Call Safety</b><p>Banks do not ask for your PIN or password over calls.</p></div>
+<div class="feature"><b>Report Fraud</b><p>In India, contact the official cybercrime helpline 1930 if you experience financial cyber fraud.</p></div>
+</div>
+</section>
+
+<section id="settings" class="page">
+<h1>Profile & Settings</h1>
+<p class="subtitle">Customize your FraudShield demo experience.</p>
+<div class="panel">
+<label>Display language</label>
+<select id="language">
+<option>English</option>
+<option>ಕನ್ನಡ</option>
+<option>हिन्दी</option>
+<option>తెలుగు</option>
+</select>
+<p style="margin-top:18px">FraudShield Prototype – Banking Security Project</p>
+<p style="margin-top:8px;color:#718078">No real banking account is connected.</p>
+</div>
+</section>
+
+</main>
+</div>
+
+<footer>FraudShield © 2026 | Smart Banking Security | Educational Prototype</footer>
+
+<script>
+let scans = 0;
+let threats = 0;
+
+function showPage(id,button) {
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+}
+
+function record(type,result) {
+ scans++;
+ document.getElementById('scanCount').textContent=scans;
+ if(result==='Warning') {
+  threats++;
+  document.getElementById('threatCount').textContent=threats;
+ }
+ let list=document.getElementById('historyList');
+ if(scans===1) list.innerHTML='';
+ let row=document.createElement('tr');
+ let a=document.createElement('td');
+ let b=document.createElement('td');
+ a.textContent=type;
+ b.textContent=result;
+ row.append(a,b);
+ list.prepend(row);
+}
+
+function analyze(inputId,resultId) {
+ let value=document.getElementById(inputId).value.trim();
+ let box=document.getElementById(resultId);
+ if(!value) {
+  alert('Please enter some text first.');
+  return;
+ }
+ let words=['otp','pin','urgent','blocked','verify','password','prize','transfer','click','reward','account suspended'];
+ let found=words.filter(w=>value.toLowerCase().includes(w));
+ let warning=found.length>0;
+ box.style.display='block';
+ box.className='result '+(warning?'warning':'safe');
+ box.textContent=warning
+ ? '⚠ Warning: Possible scam indicators found ('+found.join(', ')+'). Do not share sensitive information or make payments based only on this result. Verify through your bank’s official channel.'
+ : 'No common warning keywords detected. This does NOT prove the message is safe. Verify the sender independently.';
+ record('Message / UPI Scan',warning?'Warning':'No keywords found');
+}
+
+function scanURL() {
+ let value=document.getElementById('urlInput').value.trim();
+ let box=document.getElementById('urlResult');
+ if(!value) { alert('Enter a URL first.'); return; }
+ let suspicious=/http:|@|bit\.ly|tinyurl|free-gift|login.*verify/i.test(value);
+ box.style.display='block';
+ box.className='result '+(suspicious?'warning':'safe');
+ box.textContent=suspicious
+ ? '⚠ This URL has suspicious patterns. Do not open it. This is a basic pattern check, not a verified website safety scan.'
+ : 'No obvious suspicious pattern detected. This does not establish that the website is genuine. Never enter banking credentials through an unverified link.';
+ record('URL Scan',suspicious?'Warning':'No obvious pattern');
+}
+
+function riskCheck() {
+ let value=document.getElementById('riskInput').value;
+ let box=document.getElementById('riskResult');
+ box.style.display='block';
+ box.className='result '+(value==='3'?'warning':'safe');
+ box.textContent=value==='3'
+ ? 'High-risk warning: Stop and independently verify the request. Never share OTPs, PINs or passwords.'
+ : value==='2'
+ ? 'Caution: Unexpected links may be unsafe. Verify the website through the official bank app or website.'
+ : 'Lower risk based on this selection only. Continue following banking safety practices.';
+ record('Risk Assessment',value==='3'?'Warning':'Caution');
+}
+
+function saveEvidence() {
+ let value=document.getElementById('evidenceInput').value.trim();
+ let box=document.getElementById('evidenceResult');
+ if(!value) { alert('Enter an incident description.'); return; }
+ box.style.display='block';
+ box.textContent='Your notes have been saved for this browser session.';
+ sessionStorage.setItem('fraudEvidence',value);
+}
+</script>
+</body>
+</html>
