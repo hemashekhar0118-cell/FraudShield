@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FDF6EE;
+  --color-latte: #F6ECDF;
+  --color-forest: #174B37;
+  --color-deepforest: #133023;
+  --color-coffee: #6F4E37;
+  --color-gold: #BB9B78;
+  --color-sage: #8F9B92;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #FDF6EE;
+  color: #133023;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: "Fraunces", Georgia, serif;
+}
+
+.card-shadow {
+  box-shadow: 0 1px 2px rgba(19, 48, 35, 0.05), 0 8px 28px -8px rgba(23, 75, 55, 0.14);
+}
+.card-shadow-lg {
+  box-shadow: 0 2px 6px rgba(19, 48, 35, 0.06), 0 20px 48px -12px rgba(23, 75, 55, 0.22);
+}
+
+.ring-gold {
+  box-shadow: 0 0 0 3px rgba(187, 155, 120, 0.35);
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.5s ease both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 2s ease-in-out infinite;
+}
+@keyframes pulseSoft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, rgba(187,155,120,0.25) 50%, transparent 80%);
+  animation: shimmerMove 1.6s infinite;
+}
+@keyframes shimmerMove {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+.custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+.custom-scroll::-webkit-scrollbar-thumb { background: #BB9B78; border-radius: 99px; }
+.custom-scroll::-webkit-scrollbar-track { background: transparent; }
+
+textarea:focus, input:focus, select:focus {
+  outline: none;
+}
+
+/* dotted pattern for hero */
+.dot-grid {
+  background-image: radial-gradient(rgba(23,75,55,0.14) 1.2px, transparent 1.2px);
+  background-size: 18px 18px;
+}
